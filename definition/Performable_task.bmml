@@ -1,0 +1,28 @@
++-------------------------------------------------------------------------------------
+|    description:: Performable_task class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Represents a Task that can be performed by the principal performer during the Plan
+| execution.
+|
+class Performable_task<TA: Performable_action>
+    is_a Task<TA>
+
+feature_group ("datasets")
+
+    |
+    | Associated data-set template and/or form via which data to be captured during this Task
+    | will actually be entered.
+    |
+    prop capture_dataset :? List<Capture_dataset_spec> ;
+
+end

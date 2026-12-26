@@ -1,0 +1,28 @@
++-------------------------------------------------------------------------------------
+|    description:: Condition_branch class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| A specialised kind of `Task_group` representing a branch in a Condition Group.
+|
+class Condition_branch
+    is_a Choice_branch
+
+feature_group ("attributes")
+
+    |
+    | Boolean-valued test expression which if True indicates that this Branch is to be
+    | followed during execution.
+    |
+    prop condition : Boolean_context_expression ;
+
+invariant
+    inv_no_wait_condition: ¬∃wait_spec;
+
+end

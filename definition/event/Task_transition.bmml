@@ -1,0 +1,33 @@
++-------------------------------------------------------------------------------------
+|    description:: Task_transition class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Event type for Task transitions, specified in terms of target state reached by the
+| associated Task.
+|
+class Task_transition
+    is_a Plan_event
+
+feature_group ("attributes")
+
+    |
+    | Identifier of Task with which this event is associated.
+    |
+    prop task_id : Uuid ;
+
+    |
+    | One or more Task lifecycle transition(s) that define this event; if more than one, the
+    | logical relation is 'OR'.
+    |
+    prop transitions : List<Task_lifecycle> ;
+
+end

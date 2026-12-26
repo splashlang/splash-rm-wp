@@ -1,0 +1,105 @@
++-------------------------------------------------------------------------------------
+|    description:: Work_plan class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+import org.splashform:infostructure;
+import org.splashform:foundation;
+
+|
+| Top-level object of any logical work plan. References one or more `Task_plans` that
+| describe the work, typically of each performer, although a single `Task_plan` may also
+| have multiple performers.
+|
+| The attributes `care_pathway` and `care_plan` provide a way of associating a Work Plan with
+| a published care pathway, and an operational care plan from within the EHR, if available.
+|
+class Work_plan
+    is_a Authored_resource, Content_item
+
+feature_group ("attributes")
+
+    |
+    | References to all Task Plans used in this Work Plan. In general, only some of these are
+    | top-level Plans.
+    |
+    prop plans : List<Uuid> ;
+
+    |
+    | The set of Task Plans that are active at Work Plan activation. Does not include Task
+    | Plans referred to from `Hand_off` or `Sub_plan`.
+    |
+    | TODO: change to computed?
+    |
+    prop top_level_plans :? List<Task_plan> ;
+
+    |
+    | Clinical applicability of this Work Plan to subject of work, e.g. 'acute ischaemic
+    | stroke' etc. May be derived from a governing guideline.
+    |
+    prop indications :? List<Text> ;
+
+    |
+    | Identifier of care pathway etc, on which this Work Plan is based, if such exists. A 'care
+    | pathway' is understood here as a published standard for performing care for a major
+    | condition or presenting complaint, e.g. sepsis, heart attack etc.
+    |
+    | The `Info_item` type is used to allow population at runtime with an archetype based on
+    | e.g. BibTex publication reference fields, such as the following:
+    |
+    | * `title = "NICE Sepsis care pathway"`;
+    | * `publisher = "National Institute of Health and Care Excellence (UK)"`;
+    | * `year = 2016`;
+    | * `url = "https://pathways.nice.org.uk/pathways/sepsis"`.
+    |
+    prop care_pathway :? List<Info_item> ;
+
+    |
+    | Care plan in EHR from which this Work Plan is derived, if any.
+    |
+    prop care_plan :? Object_ref<Locatable> ;
+
+    |
+    | Archetypable structure for recording classification of Work Plans, e.g. business process
+    | category, administrative category etc.
+    |
+    | Note that the same kind of classifications can be applied to Tasks and Groups via
+    | `Plan_item.classification`.
+    |
+    prop classification :? List<Info_item> ;
+
+    |
+    | Orders tracked by Tasks in this Work Plan, keyed by `Order_ref.order_tag`.
+    |
+    prop order_list :? Map<String, Order_ref> ;
+
+feature_group ("execution")
+
+    |
+    | Global calendar object, containing events fixed in time relevant to the Plan's Tasks,
+    | for example appointments.
+    |
+    prop calendar : Plan_calendar ;
+
+    |
+    | Global timeline of Work Plan, on which Tasks with planned times can be listed.
+    |
+    prop timeline : Plan_timeline ;
+
+    |
+    | Global Work Plan data context.
+    |
+    prop context :? Plan_data_context ;
+
+    |
+    | Reference list of all defined Event Listeners.
+    |
+    prop event_wait_states :? List<Event_wait<Event>> ;
+
+end

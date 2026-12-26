@@ -1,0 +1,38 @@
++-------------------------------------------------------------------------------------
+|    description:: Resume_action class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Type representing an execution jump to a new location in the current Plan.
+|
+class Resume_action
+
+feature_group ("attributes")
+
+    |
+    | Procedure to execute when completion notification received, for example, to display a
+    | form, notify performer etc.
+    |
+    | TODO: determine details.
+    |
+    prop resume_type : Resume_type ;
+
+    |
+    | Reference to a resume Task in the current Plan, at which to restart when the request /
+    | hand-off has completed.
+    |
+    | If not set, the following Task is assumed. If set, it is typically an earlier Task, in
+    | situations where the current Task(s) are no longer needed once the external action has
+    | been completed.
+    |
+    prop resume_location :? Uuid ;
+
+end

@@ -1,0 +1,33 @@
++-------------------------------------------------------------------------------------
+|    description:: Dataset_commit_group class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Specification of a 'commit group', i.e. a complete data set (usually a multi-part form)
+| that is progressively built and committed in the `incomplete` lifecycle state, with a final
+| `complete` state commit.
+|
+class Dataset_commit_group
+
+feature_group ("attributes")
+
+    |
+    | Unique identifier of this commit group within scope of a single Task Plan.
+    |
+    prop group_id : String ;
+
+    |
+    | If True, the Task to which this Dataset Spec is attached is the one that puts it into the
+    | `complete` lifecycle state.
+    |
+    prop completion_step : Boolean ;
+
+end

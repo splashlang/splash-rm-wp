@@ -1,0 +1,52 @@
++-------------------------------------------------------------------------------------
+|    description:: Task_participation class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+import org.splashform:foundation;
+
+|
+| Class defining a participation in Task(s), minimally in terms of function. Optionally, the
+| role and mode may also be specified. The `performer` attribute enables a specific actor to
+| be specified.
+|
+class Task_participation
+
+feature_group ("attributes")
+
+    |
+    | The function of the Party in this participation (note that a given party might
+    | participate in more than one way in a particular activity). This attribute should be
+    | coded.
+    |
+    prop function :? Text ;
+
+    |
+    | Organisational role, i.e. the professional type of participant in the activity.
+    | Preferably coded.
+    |
+    prop role :? List<Text> ;
+
+    |
+    | Optional field for recording the 'mode' of the performer / activity interaction, e.g.
+    | present, by telephone, by email etc.
+    |
+    prop mode :? Coded_text ;
+
+    |
+    | The id and possibly demographic system link of the party participating in the activity.
+    |
+    prop performer :? Entity_ref<Agent> ;
+
+    |
+    | Condition for participation in the Plan item.
+    |
+    prop optionality : Validity_kind ;
+
+end

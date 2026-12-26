@@ -1,0 +1,52 @@
++-------------------------------------------------------------------------------------
+|    description:: Dataset_spec class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Specification of a related data-set and/or form to use with a Task, usually by means of
+| display and/or data entry screens in an application being used by the principal performer.
+|
+abstract class Dataset_spec
+    is_a Locatable
+
+feature_group ("attributes")
+
+    |
+    | Form identifier.
+    |
+    prop form_id :? String ;
+
+    |
+    | Optional path to a sub-section of the form identified by `form_id`. The format of the
+    | path is the same as a template or AQL path.
+    |
+    prop form_section_path :? String ;
+
+    |
+    | Template identifier in String form of an `Archetype_hrid`. If used with no `form_id`, the
+    | execution engine needs to determine how to find a form based on the template identifier.
+    |
+    prop template_id :? String ;
+
+    |
+    | Other data-set related details.
+    |
+    prop other_details :? List<Info_item> ;
+
+    |
+    | Optional system call that will populate this data-set.
+    |
+    prop populating_call :? System_call ;
+
+invariant
+    inv_validity: ∃form_id ∨ ∃template_id;
+
+end

@@ -1,0 +1,42 @@
++-------------------------------------------------------------------------------------
+|    description:: Defined_action class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+import org.splashform:foundation;
+
+|
+| Task Action sub-type that represents concretely defined work items. The definition of the
+| work of the Task is expressed in terms of an archetype of a `Statement` (usually an
+| `Action`) that will be used to record the Task's execution.
+|
+| The `Task_event_record.entry_instances` attribute can be used to record a forward reference
+| to an `Action` or other `Statement` when it has been recorded.
+|
+class Defined_action
+    is_a Performable_action
+
+feature_group ("attributes")
+
+    |
+    | Prototype instance of one or more Statements that express the specific work of the Task.
+    | Normally one Statement would be used, typically an `Action`, but more than one may
+    | sometimes make sense, e.g. an `Action` and an `Observation`.
+    |
+    prop prototype :? List<Statement> ;
+
+    |
+    | Informal indication of whether Task is considered optional or not from the point of view
+    | of any guideline. If not set, the Task is treated as mandatory.
+    |
+    | This attribute is not used computationally.
+    |
+    prop optionality :? Validity_kind ;
+
+end

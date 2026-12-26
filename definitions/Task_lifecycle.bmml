@@ -1,0 +1,58 @@
++-------------------------------------------------------------------------------------
+|    description:: Task_lifecycle class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Enumeration representing possible lifecycle states for a Task lifecycle transition.
+|
+enumeration Task_lifecycle
+    base_type Integer
+
+values
+
+    |
+    | Task is defined, but not yet available for execution.
+    |
+    planned (0);
+
+    |
+    | Task is available for execution by the performer, due to previous Tasks having been
+    | performed, preconditions being met, and if there is a time specification on the Task,
+    | the current time being at or later than the stated time.
+    |
+    available (1);
+
+    |
+    | Task was cancelled prior to or during execution as not needed for success of the Plan.
+    | This is a terminal state.
+    |
+    cancelled (2);
+
+    |
+    | Task was aborted due to completion being impossible, i.e. ended prematurely without
+    | meeting normal conditions of completion. This is a terminal state.
+    |
+    abandoned (4);
+
+    |
+    | Task has been commenced or resumed from `suspended` state.
+    |
+    underway (5);
+
+    |
+    | Task is put on hold, i.e. not actively being performed while in this state.
+    |
+    suspended (6);
+
+    |
+    | Task was completed in the intended way. This is a terminal state.
+    |
+    completed (8);
+
+end

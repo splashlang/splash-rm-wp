@@ -1,0 +1,56 @@
++-------------------------------------------------------------------------------------
+|    description:: Event_action class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Action(s) to perform on receipt of an event with a particular status. Four possible things
+| can be specified:
+|
+| * a message;
+| * a system call;
+| * the next state of the Task or other resume location (`receiver_thread_next_state`);
+| * a specific resume action indicating to resume in a specific location in the Plan.
+|
+| If `resume_action` is set, it dictates where execution resumes; if not, the default is to
+| resume at the next Task in normal execution flow.
+|
+class Event_action
+
+feature_group ("attributes")
+
+    |
+    | System call(s) to perform on receipt of event.
+    |
+    prop system_call :? List<System_call> ;
+
+    |
+    | Optional message to display to original Task context (i.e. application, form etc) if
+    | timer expires.
+    |
+    prop message :? Text ;
+
+    |
+    | Optional resume action, used when the intention is to resume in a different location than
+    | the default (i.e. next available Task).
+    |
+    prop resume_action :? Resume_action ;
+
+    |
+    | Next state of the receiver thread of control. In the blocking case, this is the original
+    | Task of this callback notification; in the non-blocking (context fork) case, it will be
+    | the _enclosing Task Group_ of the original dispatching Task.
+    |
+    | If not set, default processing will be performed, which for a Task is to enter the
+    | `available` state.
+    |
+    prop receiver_thread_next_state :? Task_lifecycle ;
+
+end

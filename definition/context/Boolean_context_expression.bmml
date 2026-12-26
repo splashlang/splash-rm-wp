@@ -1,0 +1,22 @@
++-------------------------------------------------------------------------------------
+|    description:: Boolean_context_expression class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:languages;
+
+|
+| Boolean-valued form of `Context_expression`.
+|
+class Boolean_context_expression
+    is_a Context_expression<Bmm_simple_type>
+
+invariant
+    inv_boolean_type: type.type_name = "Boolean";
+
+end

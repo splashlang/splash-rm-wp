@@ -1,0 +1,31 @@
++-------------------------------------------------------------------------------------
+|    description:: Event_group class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Special kind of Task Group whose members are `Event_branch` instances each representing a
+| mutually exclusive Event Wait, the first of which to occur determines the execution path.
+|
+| NOTE: at least one of the branches should have a timeout set, i.e. `wait_spec.timeout`
+| should exist, to ensure the Event group does not block indefinitely. If no such timeout is
+| set, the Plan global timeout will eventually fire.
+|
+class Event_group
+    is_a Choice_group
+
+feature_group ("attributes")
+
+    |
+    | Set of branches in this Event Group (redefined from `Choice_group`).
+    |
+    prop members :? List<Event_branch> ;
+
+end

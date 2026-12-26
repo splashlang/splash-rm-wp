@@ -1,0 +1,31 @@
++-------------------------------------------------------------------------------------
+|    description:: Event_record class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Abstract parent of types representing execution time events on a Task Plan.
+|
+abstract class Event_record
+
+feature_group ("attributes")
+
+    |
+    | Time the event occurred.
+    |
+    prop time : Date_time ;
+
+    |
+    | Optional description associated with the event. Would typically be populated for Cancel
+    | and Abort events.
+    |
+    prop description :? String ;
+
+end

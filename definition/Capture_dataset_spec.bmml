@@ -1,0 +1,25 @@
++-------------------------------------------------------------------------------------
+|    description:: Capture_dataset_spec class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Specification of a related data capture data-set and/or form to use with a Task, usually by
+| means of data entry screens in an application being used by the principal performer.
+|
+class Capture_dataset_spec
+    is_a Dataset_spec
+
+feature_group ("attributes")
+
+    |
+    | Optional information for multi-step form fill and commit interaction with the EHR.
+    |
+    prop commit_group :? Dataset_commit_group ;
+
+end

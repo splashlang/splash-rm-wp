@@ -1,0 +1,30 @@
++-------------------------------------------------------------------------------------
+|    description:: Plan_timeline class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| List of Plan Items that have a `wait_spec` containing a `Timeline_moment` event.
+|
+class Plan_timeline
+
+feature_group ("attributes")
+
+    |
+    | List of Plan Items that have a `wait_spec` containing a `Timeline_moment`.
+    |
+    prop planned_items :? List<Plan_item> ;
+
+    |
+    | Reference list of all defined Timers.
+    |
+    prop timers :? List<Timer_wait> ;
+
+end

@@ -1,0 +1,29 @@
++-------------------------------------------------------------------------------------
+|    description:: Reminder class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Specialised Event wait state activated when its `event` fires. This is often a
+| `Timer_event`, but may be any other kind of event. Will be cancelled when/if its owning Task
+| enters a terminal state (i.e. completes or is cancelled or the Plan abandoned).
+|
+| If the reminder is activated, its `success_action` should be configured to generate a
+| reminder or alert to performer or other user.
+|
+| The `event` may be a timer, or it may be a timeline moment, calendar time, or a
+| non-deterministic event, e.g. state trigger.
+|
+class Reminder
+    is_a Event_wait<Plan_event>
+
+invariant
+    inv_no_timeout: ¬∃timeout;
+    inv_has_action: ∃success_action;
+
+end

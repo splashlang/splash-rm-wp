@@ -1,0 +1,50 @@
++-------------------------------------------------------------------------------------
+|    description:: Task_wait class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Object representing time of a Task to be performed in terms of a related event. The
+| `timeout` attribute can be used for non-deterministic Events. Kinds of event include:
+|
+| * clock time: event = `Timeline_moment`, `Calendar_event`;
+| * notification-based: event = `Manual_notification` or `System_notification`;
+| * task-linked: event = `Task_transition`, e.g. 1hr after previous Task done;
+| * state-linked: event = `State_trigger`, e.g. 'when systolic BP > 165'.
+|
+class Task_wait
+
+feature_group ("attributes")
+
+    |
+    | One or more events that define the intended point in time. If there are more than one,
+    | the implied logical relation is OR, i.e. any event occurring causes the wait state to
+    | complete.
+    |
+    prop events :? List<Plan_event> ;
+
+    |
+    | Temporal relation to the event of the point or period in time being defined by this
+    | wait specification.
+    |
+    prop event_relation :? Temporal_relation ;
+
+    |
+    | Timeout handler to use if no other Event is received within a certain time.
+    |
+    prop timeout :? Timer_wait ;
+
+    |
+    | Override for next state to enter on receipt of any Event in `events`. Default processing
+    | is to enter the `available` state.
+    |
+    prop next_state :? Task_lifecycle ;
+
+end

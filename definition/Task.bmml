@@ -1,0 +1,40 @@
++-------------------------------------------------------------------------------------
+|    description:: Task class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Atomic Task that is typed according to the kind of `Task_action` it includes. A `Task` has
+| a lifecycle that can be progressed in the plan execution, i.e. in the Materialised form.
+|
+abstract class Task<TA: Task_action>
+    is_a Plan_item
+
+feature_group ("attributes")
+
+    |
+    | Task Action definition.
+    |
+    prop action : TA ;
+
+    |
+    | References to order(s) being created and / or tracked by this Task. The value(s) must
+    | match `Order_ref.order_tag` values from the list `Work_plan.order_list` and be unique
+    | within the list.
+    |
+    | Multiple tags are only required if the same Task causes creation of, or tracks, more
+    | than one order.
+    |
+    prop order_tags :? List<String> ;
+
+invariant
+    inv_order_tags: ∃order_tags ⇒ ¬order_tags.is_empty;
+
+end

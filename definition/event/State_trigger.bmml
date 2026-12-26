@@ -1,0 +1,26 @@
++-------------------------------------------------------------------------------------
+|    description:: State_trigger class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Type of event representing an expression referring to one or more tracked variables,
+| reaching a value or passing a threshold value.
+|
+class State_trigger
+    is_a Plan_event
+
+feature_group ("attributes")
+
+    |
+    | Boolean-returning expression that mentions one or more tracked variables, e.g.
+    | `heart_rate > 120 bpm`. Evaluation controlled by Plan variable context.
+    |
+    prop expression : Boolean_context_expression ;
+
+end

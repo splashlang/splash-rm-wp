@@ -1,0 +1,28 @@
++-------------------------------------------------------------------------------------
+|    description:: Manual_notification class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Event type representing the manual notification of a real-world event to the system, such
+| as arrival of a test result, manually taken vital sign value over a threshold.
+|
+class Manual_notification
+    is_a Plan_event
+
+feature_group ("attributes")
+
+    |
+    | Natural language or processable description of the event. Needs to be sufficiently
+    | detailed to distinguish it from other similar events.
+    |
+    prop description : String ;
+
+end

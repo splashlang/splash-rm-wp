@@ -1,0 +1,36 @@
++-------------------------------------------------------------------------------------
+|    description:: Subject_precondition class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Clinical preconditions expressing when the Task is safely executable with respect to the
+| principal performer and subject.
+|
+class Subject_precondition
+
+feature_group ("attributes")
+
+    |
+    | Textual representation of preconditions for this Task to be performed, according to
+    | governing protocol. May be displayed as a safety check for human performer, e.g.
+    | 'patient not allergic to penicillin'.
+    |
+    | Evaluated when encountered.
+    |
+    prop description : String ;
+
+    |
+    | An optional formal Boolean expression that can be machine-evaluated at runtime to
+    | determine availability, if the relevant variables exist.
+    |
+    prop expression :? Boolean_context_expression ;
+
+end

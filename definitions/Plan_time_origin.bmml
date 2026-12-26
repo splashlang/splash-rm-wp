@@ -1,0 +1,43 @@
++-------------------------------------------------------------------------------------
+|    description:: Plan_time_origin class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Enumeration of types of origin for time offsets within a Work Plan.
+|
+enumeration Plan_time_origin
+    base_type Integer
+
+values
+
+    |
+    | Time offset is relative to the moment of activation of the Work Plan within which the
+    | offset occurs.
+    |
+    current_work_plan (0);
+
+    |
+    | Time offset is relative to the moment of activation of the Task Plan within which the
+    | offset occurs.
+    |
+    current_task_plan (1);
+
+    |
+    | Time offset is relative to the moment of activation of the innermost Repeat Section
+    | (Task Group or Task with a `repeat_spec`) within which the offset occurs.
+    |
+    inner_repeat_section (2);
+
+    |
+    | Time offset is relative to the moment of activation of the outermost Repeat Section
+    | (Task Group or Task with a `repeat_spec`) within which the offset occurs.
+    |
+    outer_repeat_section (3);
+
+end

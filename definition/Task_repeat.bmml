@@ -1,0 +1,51 @@
++-------------------------------------------------------------------------------------
+|    description:: Task_repeat class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Definition of repetition for a Plan Item. The `repeats` attribute states the number of
+| repeats. Here, 'repeats' means additional executions, i.e. not counting the original
+| execution. If not set, any number of repeats is allowed. The minimum number of repeats is
+| set by the lower bound of `repeats`.
+|
+| If set, the `terminate_condition` attribute defines when repetition should cease, once the
+| minimum number of repeats has occurred according to `repeats`. It is expressed in terms of a
+| condition, typically a subject-related variable. It is tested prior to each new potential
+| execution following the minimum number.
+|
+| If `period` is set, this defines the duration between the start of each iteration at
+| execution time. It has the effect at runtime of adding a `wait_spec` with a
+| `Timeline_moment` event to each `Plan_item` copy in the materialised form, i.e. creating the
+| same structure as would have been created if the repetitions had been manually specified.
+|
+class Task_repeat
+
+feature_group ("attributes")
+
+    |
+    | Range of repetitions. If the lower limit is greater than zero, at least one repeat is
+    | required. A range such as 0..3 means up to 3 repeats possible, but not required.
+    |
+    prop repeats :? Interval<Integer> ;
+
+    |
+    | States a condition for when repetition should stop. If set, tested prior to each further
+    | potential repetition once the minimum number have been executed.
+    |
+    prop terminate_condition :? Plan_event ;
+
+    |
+    | Optional period of repetition, i.e. duration between the commencement of each
+    | `Plan_item` clone in the materialised form.
+    |
+    prop period :? Duration ;
+
+end

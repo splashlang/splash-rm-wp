@@ -1,0 +1,32 @@
++-------------------------------------------------------------------------------------
+|    description:: Parameter_mapping class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Mapping of an internal context value name to an external API call parameter name.
+|
+class Parameter_mapping
+
+feature_group ("attributes")
+
+    |
+    | Name of parameter in external API call definition.
+    |
+    prop name : String ;
+
+    |
+    | Name of context value definition (i.e. variable, expression, constant, including
+    | built-ins) whose value should be passed through as the named parameter on call
+    | invocation.
+    |
+    prop context_name : String ;
+
+end

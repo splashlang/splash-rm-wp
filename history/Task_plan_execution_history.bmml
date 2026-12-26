@@ -1,0 +1,34 @@
++-------------------------------------------------------------------------------------
+|    description:: Task_plan_execution_history class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| History of Task Plan execution events and notifications. May be used by a workflow
+| application to record all events during execution.
+|
+| May be persisted in the EHR in partial or complete form, or not at all.
+|
+class Task_plan_execution_history
+
+feature_group ("attributes")
+
+    |
+    | Task-level execution time events.
+    |
+    prop task_events :? List<Task_event_record> ;
+
+    |
+    | Execution time events that occurred at the Task Plan level, i.e. not to a particular
+    | Task. These include events such as Task Plan abandonment.
+    |
+    prop plan_events :? List<Task_plan_event_record> ;
+
+end

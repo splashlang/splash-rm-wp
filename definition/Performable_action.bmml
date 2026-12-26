@@ -1,0 +1,33 @@
++-------------------------------------------------------------------------------------
+|    description:: Performable_action class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Represents an Action that can be performed by the principal performer during the Plan
+| execution. This is either inline defined or via reference to a sub-plan.
+|
+abstract class Performable_action
+    is_a Task_action
+
+feature_group ("attributes")
+
+    |
+    | Descriptions of resources required for the Task, if required to be processed at runtime
+    | as pre-conditions to Task execution.
+    |
+    prop resources :? List<Resource_participation> ;
+
+    |
+    | List of participations for task item.
+    |
+    prop other_participations :? List<Task_participation> ;
+
+end

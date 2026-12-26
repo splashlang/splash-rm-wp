@@ -1,0 +1,45 @@
++-------------------------------------------------------------------------------------
+|    description:: Query_call class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Type of System Call that is to a query service, where calls are available for executing
+| ad hoc queries and stored queries. For the ad hoc case, the parameters are of the form:
+|
+| * `query_text: String`
+| * `query_parameters: Map<String, String>`
+|
+| while for the stored query case, a `query_id` would be supplied instead of the
+| `query_text`.
+|
+| In the context of a Work Plan / Task Plan, query parameters are supplied from three places:
+|
+| * for substitutable parameters having the same name as context variables, by implicit
+|   substitution;
+| * for parameters with different names, `parameter_map` defines the mapping;
+| * for fixed parameters, `bound_parameters` contains the values.
+|
+class Query_call
+    is_a System_call
+
+feature_group ("attributes")
+
+    |
+    | Identifier of a stored query.
+    |
+    prop query_id :? String ;
+
+    |
+    | Ad hoc query text.
+    |
+    prop query_text :? String ;
+
+end

@@ -1,0 +1,48 @@
++-------------------------------------------------------------------------------------
+|    description:: Order_ref class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+import org.splashform:foundation;
+
+|
+| An instance of this class represents a logical tracking reference to one 'order' in the
+| real world. In a SPLASH system, this will be represented by an `Order` committed to the
+| EHR, normally followed by `Actions` each representing the execution of an Activity or
+| change of state of the order.
+|
+class Order_ref
+    is_a Locatable
+
+feature_group ("attributes")
+
+    |
+    | Tag that refers to this order within a Work Plan. May include an instance-level modifier
+    | such as '@1', '@2' etc, to distinguish repeats within a Plan.
+    |
+    prop order_tag : String ;
+
+    |
+    | Identifier of the Order archetype that contains the order.
+    |
+    prop instruction_archetype_id :? String ;
+
+    |
+    | Identifier of Action archetype that defines the actions that may occur with respect to the
+    | Order activities used in this order.
+    |
+    prop action_archetype_id :? String ;
+
+    |
+    | EHR system order reference. This will be a reference to the initial `Order` defining the
+    | order.
+    |
+    prop order_ref :? Object_ref<Order> ;
+
+end

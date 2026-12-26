@@ -1,0 +1,20 @@
++-------------------------------------------------------------------------------------
+|    description:: Event_branch class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| A specialised kind of `Task_group` representing a branch in an Event Group.
+|
+class Event_branch
+    is_a Choice_branch
+
+invariant
+    inv_wait_spec_exists: ∃wait_spec;
+
+end

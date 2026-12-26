@@ -1,0 +1,18 @@
++-------------------------------------------------------------------------------------
+|    description:: Execution_rule class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Rule controlling execution in addition to basic sequential / parallel setting.
+|
+| TODO: define detail.
+|
+class Execution_rule
+
+end

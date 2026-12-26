@@ -1,0 +1,34 @@
++-------------------------------------------------------------------------------------
+|    description:: Event_wait class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Wait state for any kind of Event, with a success Action and an optional separate timeout
+| Event Wait state.
+|
+class Event_wait<P: Event>
+
+feature_group ("attributes")
+
+    |
+    | Descriptor for event on which this wait state is based.
+    |
+    prop event : P ;
+
+    |
+    | Action to perform if any listened-for event returns a success result.
+    |
+    prop success_action :? Event_action ;
+
+    |
+    | Timeout handler to use if no other Event is received within a certain time.
+    |
+    prop timeout :? Timer_wait ;
+
+end

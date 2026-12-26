@@ -1,0 +1,45 @@
++-------------------------------------------------------------------------------------
+|    description:: Callback_wait class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Specialised descendant of `Event_wait<Callback_notification>` that adds a fail action.
+| Used for representing post-callback actions.
+|
+| Default processing if `Event_action.receiver_thread_next_state` is not set:
+|
+| * on `success_action`: the owning Task lifecycle state is progressed to the `completed`
+|   state;
+| * on `fail_action`: the owning Task lifecycle state is progressed to the `abandoned` state.
+|
+| `Event_action.receiver_thread_next_state` must be set on all `custom_actions`.
+|
+class Callback_wait
+    is_a Event_wait<Callback_notification>
+
+feature_group ("attributes")
+
+    |
+    | Action to perform if any listened-for event returns a fail result.
+    |
+    prop fail_action :? Event_action ;
+
+    |
+    | A keyed list of specific actions to perform based on custom key values, which are
+    | understood as types of remote event more specific than just 'success' or 'fail'.
+    |
+    prop custom_actions :? Map<String, Event_action> ;
+
+invariant
+    inv_custom_actions_next_state: ∃custom_actions ⇒
+        ∀ ev : custom_actions ¦ ∃ev.receiver_thread_next_state;
+
+end

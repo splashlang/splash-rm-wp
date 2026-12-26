@@ -1,0 +1,65 @@
++-------------------------------------------------------------------------------------
+|    description:: Task_event_record class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+import org.splashform:foundation;
+
+|
+| Record of an event for a single Task. Records task identifier, time, resulting lifecycle
+| state and optional reason.
+|
+class Task_event_record
+    is_a Event_record
+
+feature_group ("attributes")
+
+    |
+    | Identification of Task in the Task Plan structure using a path of the form
+    | `/task_group_id/task_group_id`.
+    |
+    prop task_id : String ;
+
+    |
+    | The lifecycle state that was reached due to this event.
+    |
+    prop lifecycle_state : Task_lifecycle ;
+
+    |
+    | Optional reason for lifecycle transition.
+    |
+    prop lifecycle_transition_reason :? String ;
+
+    |
+    | Notifications that were performed as part of this Task Event.
+    |
+    prop notifications_sent :? List<Task_notification_record> ;
+
+    |
+    | Forward references to Statements (e.g. `Action`, `Observation` etc) that were recorded
+    | as a result of this Task being performed. If this is set, it indicates that the planned
+    | Task is 'done' i.e. checked off the plan.
+    |
+    prop entry_instances :? List<Object_ref<Statement>> ;
+
+    |
+    | Set to True if all preconditions defined on the corresponding Task were satisfied at
+    | runtime. If set to False, and there were preconditions, this means that preconditions
+    | were overridden by the user at runtime.
+    |
+    prop preconditions_satisfied : Boolean ;
+
+    |
+    | Set to True if all wait conditions for the corresponding Task were satisfied when it was
+    | performed. If False, and there were wait conditions, they were overridden by the user at
+    | runtime.
+    |
+    prop wait_conditions_satisfied : Boolean ;
+
+end

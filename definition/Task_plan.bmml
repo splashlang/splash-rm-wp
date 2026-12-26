@@ -1,0 +1,124 @@
++-------------------------------------------------------------------------------------
+|    description:: Task_plan class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+import org.splashform:foundation;
+
+|
+| Logical list of Tasks in a structure defining order and conditions of execution of items of
+| work intended to achieve a goal. A Task Plan consists of a top-level `Task_group`
+| containing `Plan_items`, which are either atomic `Tasks`, more `Task_groups` or conditional
+| Groups.
+|
+| A Task Plan specifies a `principal_performer`, representing a kind of actor who can perform
+| the Tasks, and bounding time information.
+|
+| It has an associated `execution_history` that can be used to record work events in time.
+|
+| The `guideline` attribute provides a way of associating a Task Plan with a published
+| guideline on which the Task Plan may be based; this may be used by
+| `Work_plan.care_pathway` if set.
+|
+class Task_plan
+    is_a Content_item
+
+feature_group ("attributes")
+
+    |
+    | Human-understandable description of the Task Plan, which may be specific to the work
+    | items and patient.
+    |
+    prop description : Text ;
+
+    |
+    | Optional indicator of subject of Task Plan, which is normally the subject of the EHR.
+    | If this is not the case, this attribute states with respect to whom the Plan is to be
+    | performed.
+    |
+    prop subject :? Entity_ref<Agent> ;
+
+    |
+    | Clinical applicability of this Task Plan to subject of work, e.g. 'pregnancy',
+    | 'lymphoma' etc. May be derived from a governing guideline. May be displayed as a safety
+    | precaution to human performer.
+    |
+    prop indications :? List<Text> ;
+
+    |
+    | Identifier of guideline on which this Task Plan is based, if such exists. A 'guideline'
+    | is understood here as a published standard for performing a detailed Task.
+    |
+    | The `Info_item` type is used to allow population at runtime with an archetype based on
+    | e.g. BibTex publication reference fields, such as the following:
+    |
+    | * `title = "NHS guideline for Atrial fibrillation: management"`;
+    | * `publisher = "National Institute of Health and Care Excellence (UK)"`;
+    | * `year = 2016`;
+    | * `url = "https://www.nice.org.uk/guidance/cg180"`.
+    |
+    prop guideline :? List<Info_item> ;
+
+    |
+    | A URI (typically a local URL) that points to the document form of any governing
+    | guideline or other best practice publication in use in the current institution. This link
+    | provides a way for a clinician to cross-check the Task Plan design and functioning
+    | against the definitive document that acts as the source of its semantics.
+    |
+    prop best_practice_ref :? Uri_ref ;
+
+    |
+    | Optional identifier for an order set, which is understood as a _type_ of order set, e.g.
+    | 'R-CHOP-14'.
+    |
+    prop order_set_type :? Rwe_id_ref ;
+
+    |
+    | Identifier of instance of an order set on which this Task Plan is based, if there is one.
+    |
+    prop order_set_id :? Rwe_id_ref ;
+
+    |
+    | Specification of principal performer of this Task Plan as a Participation, in terms of
+    | role and optionally function, mode and specific performer as appropriate.
+    |
+    prop principal_performer :? Task_participation ;
+
+feature_group ("definition")
+
+    |
+    | The Tasks for the main part of this Task Plan; this section of the plan may be
+    | repeatable.
+    |
+    prop definition : Task_group ;
+
+feature_group ("timing")
+
+    |
+    | Maximal time by which this Task Plan should be considered obsolete, expressed as an
+    | offset. If not set, the Task Plan would normally be inferred to be obsolete after a
+    | discharge from acute care, but in primary or social care situations, no value may be
+    | assumed to indicate that the Tasks are still to be performed, depending on the times
+    | specified in the wait specifications of Tasks in the Plan.
+    |
+    prop expiry_time :? Duration ;
+
+    |
+    | Due time expressed as an offset, to be converted to a real date/time at activation.
+    |
+    prop due_time :? Duration ;
+
+feature_group ("execution")
+
+    |
+    | History of execution events for an execution of this Task Plan.
+    |
+    prop execution_history :? Task_plan_execution_history ;
+
+end

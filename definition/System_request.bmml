@@ -1,0 +1,24 @@
++-------------------------------------------------------------------------------------
+|    description:: System_request class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Request to an external computational system or service.
+|
+class System_request
+    is_a Dispatchable_action
+
+feature_group ("attributes")
+
+    |
+    | Definition of call to make.
+    |
+    prop system_call : System_call ;
+
+end

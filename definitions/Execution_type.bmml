@@ -1,0 +1,29 @@
++-------------------------------------------------------------------------------------
+|    description:: Execution_type class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Enumeration specifying types of execution for a set of Tasks.
+|
+enumeration Execution_type
+    base_type String
+
+values
+
+    |
+    | Items execute in order, one after the other.
+    |
+    sequential ("sequential");
+
+    |
+    | Items may be executed in parallel, with no regard to order in the representation.
+    |
+    parallel ("parallel");
+
+end

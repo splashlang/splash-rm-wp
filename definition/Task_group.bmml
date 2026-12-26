@@ -1,0 +1,63 @@
++-------------------------------------------------------------------------------------
+|    description:: Task_group class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Grouping structure that defines the graph structure of a Task Plan, replacing node-to-node
+| references.
+|
+| This allows a Task Group to define the execution basis for a collection of Tasks, which may
+| include more Task Groups.
+|
+| The `execution_type` attribute defines the mode of execution. If not set, sequential
+| execution is assumed.
+|
+| If set to `parallel`, the Task Group represents a split/join pair with respect to all
+| contained Tasks and Groups. In this case, `concurrency_mode` may be set to control the
+| processing. If it is not set, 'AND' logic is assumed (i.e. `and_all_paths`).
+|
+class Task_group
+    is_a Plan_item
+
+feature_group ("attributes")
+
+    |
+    | Set of Tasks to perform. Execution order is defined by the `execution_type` setting,
+    | either sequential or parallel (no order).
+    |
+    prop members :? List<Plan_item> ;
+
+    |
+    | Basis for executing the Task items contained in this Task Group.
+    |
+    prop execution_type :? Execution_type ;
+
+    |
+    | Mode in which to execute if execution type is parallel.
+    |
+    prop concurrency_mode :? Concurrency_mode ;
+
+    |
+    | Other rules that may control execution over and above the basic sequential / parallel
+    | scheme, e.g.
+    |
+    | * at least N members must complete for group to complete;
+    | * exit group on first succeeding task.
+    |
+    prop execution_rules :? List<Execution_rule> ;
+
+    |
+    | An integer value representing the training level for which this Task Plan is designed.
+    | A high value corresponds to a lower level of expertise. The default value is zero.
+    |
+    prop training_level :? Integer ;
+
+end

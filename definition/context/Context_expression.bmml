@@ -1,0 +1,28 @@
++-------------------------------------------------------------------------------------
+|    description:: Context_expression class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+import org.splashform:languages;
+
+|
+| An expression that references one or more context variables. At run time, Context
+| Expressions are updated when changes to their dependent variables are detected.
+|
+class Context_expression<T: Bmm_type>
+    is_a Context_value<T>
+
+feature_group ("attributes")
+
+    |
+    | Expression, in SPLASH Expression Language syntax.
+    |
+    prop expression : String ;
+
+end

@@ -1,0 +1,32 @@
++-------------------------------------------------------------------------------------
+|    description:: Context_value class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+import org.splashform:languages;
+
+|
+| Any kind of value used in the Plan definition. Typed by the formal type of the value, i.e.
+| Boolean, Integer etc. The types are represented by `Bmm_type` descendants.
+|
+abstract class Context_value<T: Bmm_type>
+
+feature_group ("attributes")
+
+    |
+    | Name of variable, as used in precondition and decision expressions.
+    |
+    prop name : String ;
+
+    |
+    | Type of this variable.
+    |
+    prop type : T ;
+
+end

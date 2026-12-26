@@ -1,0 +1,56 @@
++-------------------------------------------------------------------------------------
+|    description:: Timeline_moment class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Specifies a time event generated during execution when the Plan clock reaches a specific
+| point defined in the global Plan Timeline. The time of this timeline moment is calculated as
+| the `fixed_time` in the day, e.g. `14:30:00`, no matter when the Plan is activated.
+|
+| The `timeline_offset` attribute can be used to specify a particular offset with respect to
+| a time origin, by default, the origin of the Work Plan. The `fixed_time` then corresponds to
+| the first occurrence of that time on the clock _after_ the `timeline_offset` is passed.
+|
+| This can be used to specify particular times on particular days, e.g.: `07:30:00 on day 3`,
+| `14:00:00 on day 5` and so on by setting `timeline_offset` to numbers of days, e.g. `P3D`,
+| `P5D` etc. Note that a value of `P1D` means the first 24h period after Plan activation,
+| whereas if `timeline_offset` is not set, the `fixed_time` is understood to specify the first
+| moment after Plan activation that this time is reached on the Plan clock.
+|
+| The `timeline_origin` can be set to specify another time origin, such as the start of
+| execution of the Task Plan, or of a repeat section.
+|
+class Timeline_moment
+    is_a Plan_event
+
+feature_group ("attributes")
+
+    |
+    | Variable part of time specification, expressed as an offset from the zero time point of
+    | the Task Plan. Converted to absolute time at activation.
+    |
+    prop timeline_offset :? Duration ;
+
+    |
+    | Fixed time specifier, used to express a fixed moment in the day.
+    |
+    prop fixed_time :? Hour_specifier ;
+
+    |
+    | Relative origin for `timeline_offset`. If not set, Work Plan activation is assumed as the
+    | time origin.
+    |
+    prop timeline_origin :? Plan_time_origin ;
+
+invariant
+    inv_validity: ∃timeline_offset ∨ ∃fixed_time;
+
+end

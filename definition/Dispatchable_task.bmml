@@ -1,0 +1,42 @@
++-------------------------------------------------------------------------------------
+|    description:: Dispatchable_task class definition
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH work planning model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2026- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Type of Task representing work to be performed by another actor. Such Tasks are
+| 'dispatchable' in the sense that they consist of notifying a request for specific work to be
+| done by another principal performer, or an external system or service. The details of the
+| target are defined in `action`.
+|
+| If `wait` is True, the Task blocks until the target work thread returns. If `callback` is
+| set, specific processing can be performed on the return, before execution progresses. If it
+| is not set, the Task completes normally on target completion, and execution continues to
+| the next Task. In this case (`wait = True`, no `callback`), a global timer will be created
+| for the Task to deal with the situation where the dispatch target never returns.
+|
+class Dispatchable_task<TA: Dispatchable_action>
+    is_a Task<TA>
+
+feature_group ("execution")
+
+    |
+    | Flag indicating whether to wait or continue in the current Plan after the dispatch
+    | notification has been achieved. `wait = True` corresponds to a context switch (block and
+    | wait) while `wait = False` indicates a context fork.
+    |
+    prop wait : Boolean ;
+
+    |
+    | Optional callback notification handler.
+    |
+    prop callback :? Callback_wait ;
+
+end
