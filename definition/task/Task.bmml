@@ -14,7 +14,7 @@ import org.splashform:representation;
 | Atomic Task that is typed according to the kind of `Task_action` it includes. A `Task` has
 | a lifecycle that can be progressed in the plan execution, i.e. in the Materialised form.
 |
-abstract class Task<TA: Task_action>
+abstract class Task<A: Task_action>
     is_a Plan_item
 
 feature_group ("attributes")
@@ -22,7 +22,7 @@ feature_group ("attributes")
     |
     | Task Action definition.
     |
-    prop action : TA ;
+    prop action : A ;
 
     |
     | References to order(s) being created and / or tracked by this Task. The value(s) must

@@ -22,8 +22,8 @@ import org.splashform:representation;
 | the next Task. In this case (`wait = True`, no `callback`), a global timer will be created
 | for the Task to deal with the situation where the dispatch target never returns.
 |
-class Dispatchable_task<TA: Dispatchable_action>
-    is_a Task<TA>
+class Dispatchable_task<A: Dispatchable_action>
+    is_a Task<A>
 
 feature_group ("execution")
 

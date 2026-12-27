@@ -14,8 +14,8 @@ import org.splashform:representation;
 | Represents a Task that can be performed by the principal performer during the Plan
 | execution.
 |
-class Performable_task<TA: Performable_action>
-    is_a Task<TA>
+class Performable_task<A: Performable_action>
+    is_a Task<A>
 
 feature_group ("datasets")
 
